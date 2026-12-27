@@ -18,4 +18,4 @@ for (let i = 0; i < await secs.count(); i++) {
   for (const t of texts) sl.addText(t.s, { isTextBox: true, x: t.x / 96, y: t.y / 96, w: (t.w + 10) / 96, h: (t.h + 6) / 96, margin: 0, valign: 'top', align: 'left', fontFace: 'Arial', fontSize: t.f * 0.75, bold: t.b, color: t.c, lineSpacingMultiple: 1.06, ...(t.l ? { hyperlink: { url: t.l } } : {}) });
   sl.addNotes(notes[i]);
 }
-await x.writeFile({ fileName: `${here}/nakli-thag.pptx` }); execFileSync('zip', ['-dq', `${here}/nakli-thag.pptx`, '*/']); await b.close(); console.log('built', (fs.statSync(`${here}/nakli-thag.pptx`).size / 1e6).toFixed(1), 'MB');
+await x.writeFile({ fileName: `${here}/Nakli-Thag-6-slides.pptx` }); execFileSync('zip', ['-dq', `${here}/Nakli-Thag-6-slides.pptx`, '*/']); await b.close(); console.log('built', (fs.statSync(`${here}/Nakli-Thag-6-slides.pptx`).size / 1e6).toFixed(1), 'MB');

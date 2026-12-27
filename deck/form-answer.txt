@@ -1,0 +1,5 @@
+In 2025, India's senior citizens filed 1,03,488 financial fraud complaints worth Rs 4,005 crore (Ministry of Home Affairs, Rajya Sabha). The thug calls with a uniform, fear and hurry. A warning read last month does not help in that minute, because most advice is something to read, not something to practise.
+
+Nakli Thag is a fire drill for fraud. A fake thug calls your parents in Hindi and tries the real tricks: digital arrest, OTP, UPI PIN, a screen-sharing app, a lottery, a cloned daughter's voice. They hang up, and see what gave him away. Some of the calls are real, so they learn to tell the difference. The result comes back to the family on WhatsApp.
+
+Working prototype: https://nakli-thag.vercel.app
