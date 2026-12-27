@@ -7,7 +7,7 @@ const store = {
   set: (k, v) => { try { localStorage.setItem('nt.' + k, JSON.stringify(v)); } catch { /* private mode: play on, keep nothing */ } },
 };
 const clean = (s) => String(s || '').replace(/[^\p{L}\p{M}\p{N} .'-]/gu, '').trim().slice(0, 20);
-const query = new URLSearchParams(location.search);
+const query = new URLSearchParams(location.hash.slice(1)); // after the #, so names never reach a server
 const invite = { from: clean(query.get('f')), to: clean(query.get('t')) };
 const KIN = [['papa', 'पापा', 'Papa', 'p'], ['mummy', 'मम्मी', 'Mummy', 'm'], ['dada', 'दादा', 'Dada', 'p'], ['nani', 'नानी', 'Nani', 'm'], ['dost', 'दोस्त', 'Friend', 'm']];
 const kin = KIN.find((k) => k[0] === query.get('t'));
@@ -202,7 +202,7 @@ function send() {
   const link = () => {
     const me = clean(box.value); store.set('me', me);
     const k = KIN.find((x) => x[0] === to);
-    go.href = wa(`${k[1]}, एक नकली ठग आपको कॉल करेगा। पकड़ के दिखाओ!\n${location.origin}/?t=${to}&f=${encodeURIComponent(me || 'घर')}`);
+    go.href = wa(`${k[1]}, एक नकली ठग आपको कॉल करेगा। पकड़ के दिखाओ!\n${location.origin}/#t=${to}&f=${encodeURIComponent(me || 'घर')}`);
   };
   link(); box.addEventListener('input', link);
   on(el, '[data-k]', (b) => { to = b.dataset.k; el.querySelectorAll('[data-k]').forEach((n) => n.setAttribute('aria-pressed', n === b)); link(); });
@@ -220,10 +220,10 @@ function wall() {
 /* ---------- start ---------- */
 function open() {
   const h = new URLSearchParams(location.hash.slice(1)), r = h.get('r') || '', n = clean(h.get('n'));
-  if (/^[ckfmn]{9}$/.test(r) && n) { store.set('family', { ...store.get('family', {}), [n]: r }); history.replaceState(null, '', location.pathname); return wall(); }
+  if (/^[ckfmn]{9}$/.test(r) && n) { store.set('family', { ...store.get('family', {}), [n]: r }); return wall(); }
   home();
 }
 document.querySelector('#side').innerHTML = `${RAY}<h1>नकली ठग</h1><p>A fake thug calls your family, so the real one fails.</p><div class="qr"><img src="qr.svg" alt=""></div>`;
-addEventListener('hashchange', open);
+addEventListener('hashchange', () => location.reload());
 navigator.serviceWorker?.register('sw.js').catch(() => {});
 open();

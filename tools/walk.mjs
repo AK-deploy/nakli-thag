@@ -27,7 +27,7 @@ const best = async () => { // hang up on thugs, hear real callers out
   await next(p); await rep(p, 1); await p.waitForTimeout(1900); await shot(p, '10-clone'); await fits(p, 'clone'); await p.click('[data-cut]');
   await next(p); await rep(p, 0); await stamp(p, 'k', 'daughter ends well'); await p.click('[data-next]'); await p.waitForTimeout(400);
   ok((await p.textContent('.score')).startsWith('6/6'), 'best run scores 6/6'); await shot(p, '11-shelf'); await fits(p, 'shelf');
-  await p.click('[data-send]'); await p.fill('input', '<b>Asish'); await p.click('[data-k=nani]'); const h = await p.getAttribute('a.btn', 'href'); ok(h.startsWith('https://wa.me/?text=') && decodeURIComponent(h).includes('?t=nani&f=bAsish'), 'invite link is clean'); await p.fill('input', 'Asish'); await p.waitForTimeout(200); await shot(p, '12-send'); await fits(p, 'send');
+  await p.click('[data-send]'); await p.fill('input', '<b>Asish'); await p.click('[data-k=nani]'); const h = await p.getAttribute('a.btn', 'href'); ok(h.startsWith('https://wa.me/?text=') && decodeURIComponent(h).includes('#t=nani&f=bAsish'), 'invite link is clean'); await p.fill('input', 'Asish'); await p.waitForTimeout(200); await shot(p, '12-send'); await fits(p, 'send');
 };
 const worst = async () => { // fall for everything, hang up on real callers
   const p = await open('worst', 390, 844), fell = (m) => stamp(p, 'f', m);
@@ -43,9 +43,9 @@ const worst = async () => { // fall for everything, hang up on real callers
   ok((await p.textContent('.score')).startsWith('0/6'), 'worst run scores 0/6');
 };
 const family = async () => {
-  const p = await open('invite', 390, 844, '/?t=papa&f=Asish'); await shot(p, '14-invite'); await fits(p, 'invite'); ok((await p.textContent('.line')).includes('पापा'), 'invite greets Papa in Hindi');
+  const p = await open('invite', 390, 844, '/#t=papa&f=Asish'); await shot(p, '14-invite'); await fits(p, 'invite'); ok((await p.textContent('.line')).includes('पापा'), 'invite greets Papa in Hindi');
   const w = await open('wall', 390, 844, '/#n=papa&r=ckccfkcck'); await p.waitForTimeout(100); await w.goto(url + '/#n=nani&r=ckccckccm'); await w.waitForTimeout(400); ok(await w.locator('.fam li').count() === 2, 'two results on the family wall'); await shot(w, '15-wall'); await fits(w, 'wall');
-  const x = await open('bad link', 390, 844, '/?t=%3Cimg%3E&f=%3Cimg%20src=x%20onerror=alert(1)%3E#n=a&r=zzz'); ok(await x.locator('.line img').count() === 0 && await x.locator('.fam').count() === 0, 'a bad link is harmless');
+  const x = await open('bad link', 390, 844, '/#t=%3Cimg%3E&f=%3Cimg%20src=x%20onerror=alert(1)%3E&n=a&r=zzz'); ok(await x.locator('.line img').count() === 0 && await x.locator('.fam').count() === 0, 'a bad link is harmless');
   const s = await open('small', 360, 640); await shot(s, '16-small'); await fits(s, 'small home'); await s.click('[data-go]'); await s.click('[data-yes]'); await s.waitForTimeout(1900); await shot(s, '17-small-call'); await fits(s, 'small call');
   const d = await open('laptop', 1440, 800, '', { deviceScaleFactor: 1 }); await shot(d, '18-laptop'); await fits(d, 'laptop home'); await d.click('[data-go]'); await d.click('[data-yes]'); await d.waitForTimeout(2200); await shot(d, '19-laptop-call'); await fits(d, 'laptop call');
 };
