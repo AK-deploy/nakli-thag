@@ -1,0 +1,2 @@
+import { label, silhouette } from '../public/art.js'; import { drills } from '../public/drills.js'; import fs from 'node:fs';
+fs.writeFileSync(new URL('sheet.html', import.meta.url), '<base href="../public/"><link rel=stylesheet href=fonts.css><style>body{margin:16px;display:grid;grid-template-columns:repeat(5,240px);gap:14px;background:#666}</style>' + label('main', 'नकली ठग', 'Nakli Thag', { big: true }) + drills.map((d) => label(d.id, d.name.hi, d.name.en)).join(''));
