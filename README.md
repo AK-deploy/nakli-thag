@@ -6,7 +6,7 @@ A fake thug calls your parents, so the real one fails.
 
 Nine practice calls in Hindi: six thugs, three real callers. Hang up on the thugs, hear the real ones out. Every call ends by showing what gave him away. Send it to Papa on WhatsApp and his result comes back to your family wall.
 
-Made for GRAB THE TECH x THE CODE VIBES Hackathon 2026-27, cybersecurity track, by Asish Kumar and Akash Kumar.
+Made in December 2026 by Asish Kumar and Akash Kumar, with Claude Code.
 
 ## How it works
 
@@ -34,6 +34,6 @@ Voices: `tools/voices.py`. Slides: `deck/`.
 ## What is not done yet
 
 - No parent has played it yet. All checks so far are automated runs in a desktop browser.
-- The thug follows a script. A live one who answers what you say is the plan for the final.
+- The thug follows a script. A live one who answers what you say comes next.
 
 Voices by Kokoro (Apache 2.0). Fonts: Yatra One and Mukta (SIL Open Font License).

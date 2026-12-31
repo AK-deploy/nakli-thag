@@ -2,3 +2,4 @@ node_modules
 tools/sheet.html
 .vercel
 deck/preview-*.png
+deck/local/
