@@ -18,7 +18,7 @@ Made in December 2026 by Asish Kumar and Akash Kumar, with Claude Code.
 
 ## Safety
 
-Every office, name and amount is invented. The invite says it is a drill before the first call. If money was really lost, the app dials 1930, the national cyber crime helpline.
+Every office, name and amount is invented. The invite says the thug is fake before the first call. If money was really lost, the app dials 1930, the national cyber crime helpline.
 
 ## Run it
 
